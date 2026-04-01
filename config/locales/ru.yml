@@ -1,0 +1,112 @@
+ru:
+  activerecord:
+    models:
+      user: "Пользователь"
+      day: "День"
+      entry: "Запись"
+      observation: "Наблюдение"
+    attributes:
+      user:
+        email: "Email"
+        name: "Имя"
+        password: "Пароль"
+        password_confirmation: "Подтверждение пароля"
+      day:
+        date: "Дата"
+        raw_input: "Текст дня"
+      entry:
+        sphere: "Сфера"
+        task: "Дело"
+        feelings: "Чувства"
+        notes: "Заметки"
+      observation:
+        title: "Заголовок"
+        detail: "Описание"
+    errors:
+      models:
+        user:
+          attributes:
+            email:
+              taken: "уже занят"
+              blank: "не может быть пустым"
+            password:
+              too_short: "слишком короткий (минимум %{count} символов)"
+        day:
+          attributes:
+            date:
+              taken: "уже существует запись на эту дату"
+  spheres:
+    health: "Здоровье"
+    work: "Работа"
+    finance: "Финансы"
+    family: "Семья"
+    relationships: "Отношения"
+    growth: "Личностный рост"
+    household: "Быт"
+    leisure: "Отдых"
+  sphere_descriptions:
+    health: "Тело, сон, спорт, питание, самочувствие"
+    work: "Карьера, проекты, профессиональный рост"
+    finance: "Доход, расходы, накопления"
+    family: "Дети, родители, родственники"
+    relationships: "Партнёр, друзья, социальная жизнь"
+    growth: "Обучение, навыки, саморазвитие"
+    household: "Дом, порядок, готовка, бытовые дела"
+    leisure: "Хобби, развлечения, путешествия, впечатления"
+  nav:
+    diary: "Дневник"
+    wheel: "Колесо"
+    observations: "Наблюдения"
+    sign_in: "Войти"
+    sign_out: "Выйти"
+    sign_up: "Регистрация"
+  dashboard:
+    title: "Обзор"
+    add_day: "Добавить день"
+    last_7_days: "Последние 7 дней"
+    recent_observations: "Последние наблюдения"
+  days:
+    index:
+      title: "Дневник"
+    new:
+      title: "Добавить день"
+    show:
+      entries: "Дела"
+      observations: "Наблюдения"
+      emotion: "Эмоция дня"
+      insight: "Ключевой инсайт"
+    form:
+      placeholder: "Расскажите, как прошёл ваш день..."
+      submit: "Сохранить"
+      add_entry: "Добавить дело"
+      remove_entry: "Убрать"
+    processing:
+      pending: "В очереди..."
+      processing: "Обрабатываю..."
+      failed: "Ошибка обработки"
+      completed: "Готово"
+  wheel:
+    title: "Колесо баланса"
+    total: "За период"
+    prev_day: "← Предыдущий"
+    next_day: "Следующий →"
+  observations:
+    title: "Наблюдения"
+    patterns: "Паттерны за период"
+    generate_patterns: "Сгенерировать паттерны"
+  sessions:
+    new:
+      title: "Вход"
+      submit: "Войти"
+    errors:
+      invalid: "Неверный email или пароль"
+  registrations:
+    new:
+      title: "Регистрация"
+      submit: "Зарегистрироваться"
+  flash:
+    signed_in: "Вы вошли в систему"
+    signed_out: "Вы вышли из системы"
+    registered: "Регистрация успешна"
+    day_created: "День сохранён"
+    day_processing: "День сохранён, обрабатываю..."
