@@ -1,1 +1,58 @@
-<h1><%= t("dashboard.title") %></h1>
+<div class="space-y-8">
+  <div class="flex items-center justify-between">
+    <h1 class="font-display text-2xl font-bold"><%= t("dashboard.title") %></h1>
+    <%= link_to t("dashboard.add_day"), new_day_path, class: "px-4 py-2 rounded-lg bg-amber-600 text-white text-sm font-medium hover:bg-amber-700 transition" %>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+    <%# Mini wheel %>
+    <div class="bg-white rounded-xl p-6 shadow-sm border border-stone-100">
+      <% if @latest_day %>
+        <h2 class="font-display text-lg font-semibold mb-4">
+          <%= l(@latest_day.date, format: :long) %>
+        </h2>
+        <div data-controller="wheel"
+             data-wheel-scores-value="<%= @latest_day.normalized_scores.to_json %>"
+             data-wheel-spheres-value="<%= Sphereable::SPHERES.to_json %>">
+          <svg data-wheel-target="svg" viewBox="0 0 400 400" class="w-full max-w-sm mx-auto"></svg>
+        </div>
+      <% else %>
+        <p class="text-stone-500 text-center py-12"><%= t("dashboard.add_day") %></p>
+      <% end %>
+    </div>
+
+    <%# Week summary %>
+    <div class="space-y-6">
+      <div class="bg-white rounded-xl p-6 shadow-sm border border-stone-100">
+        <h2 class="font-display text-lg font-semibold mb-4"><%= t("dashboard.last_7_days") %></h2>
+        <div class="space-y-2">
+          <% Sphereable::SPHERES.each do |key, sphere| %>
+            <% count = @week_scores[key.to_s] || 0 %>
+            <% max = [@week_scores.values.max || 1, 1].max %>
+            <div class="flex items-center gap-3">
+              <span class="text-xs w-28 text-stone-600 truncate"><%= sphere[:name] %></span>
+              <div class="flex-1 bg-stone-100 rounded-full h-2.5 overflow-hidden">
+                <div class="h-full rounded-full transition-all duration-500" style="width: <%= (count.to_f / max * 100).round %>%; background-color: <%= sphere[:accent_color] %>;"></div>
+              </div>
+              <span class="text-xs text-stone-400 w-6 text-right"><%= count %></span>
+            </div>
+          <% end %>
+        </div>
+      </div>
+
+      <% if @recent_observations.any? %>
+        <div class="bg-white rounded-xl p-6 shadow-sm border border-stone-100">
+          <h2 class="font-display text-lg font-semibold mb-4"><%= t("dashboard.recent_observations") %></h2>
+          <div class="space-y-3">
+            <% @recent_observations.each do |obs| %>
+              <div>
+                <p class="font-medium text-sm"><%= obs.title %></p>
+                <p class="text-xs text-stone-500"><%= l(obs.day.date, format: :long) %></p>
+              </div>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>
