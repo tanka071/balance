@@ -1,0 +1,24 @@
+monday:
+  user: anna
+  date: "2025-03-16"
+  day_of_week: "Понедельник"
+  dominant_emotion: "Гордость"
+  key_insight: "Продуктивный день"
+  raw_input: "Сходил в зал, потом работал"
+  processing_status: 2
+  sphere_scores: '{"health": 1, "work": 2}'
+
+tuesday:
+  user: anna
+  date: "2025-03-17"
+  day_of_week: "Вторник"
+  processing_status: 0
+  sphere_scores: '{}'
+
+premium_day:
+  user: premium_user
+  date: "2025-03-18"
+  day_of_week: "Вторник"
+  raw_input: "Позанимался спортом и почитал книгу"
+  processing_status: 0
+  sphere_scores: '{}'

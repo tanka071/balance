@@ -1,0 +1,20 @@
+gym:
+  day: monday
+  sphere: 0
+  task: "Сходил в зал"
+  feelings: "Бодрость"
+  notes: ""
+
+work_meeting:
+  day: monday
+  sphere: 1
+  task: "Рабочая встреча"
+  feelings: "Продуктивность"
+  notes: "Обсудили план на неделю"
+
+work_report:
+  day: monday
+  sphere: 1
+  task: "Написал отчёт"
+  feelings: "Удовлетворённость"
+  notes: ""

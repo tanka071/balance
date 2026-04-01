@@ -1,0 +1,35 @@
+class Day < ApplicationRecord
+  include Sphereable
+
+  belongs_to :user
+  has_many :entries, dependent: :destroy
+  has_many :observations, dependent: :destroy
+
+  enum :processing_status, { pending: 0, processing: 1, completed: 2, failed: 3 }
+
+  validates :date, presence: true, uniqueness: { scope: :user_id }
+
+  before_save :set_day_of_week, if: -> { date.present? && date_changed? }
+
+  RUSSIAN_DAY_NAMES = %w[Воскресенье Понедельник Вторник Среда Четверг Пятница Суббота].freeze
+
+  def recalculate_sphere_scores!
+    scores = entries.group(:sphere).count
+    update!(sphere_scores: scores)
+  end
+
+  def normalized_scores
+    return {} if sphere_scores.blank?
+
+    max = sphere_scores.values.map(&:to_i).max
+    return {} if max.zero?
+
+    sphere_scores.transform_values { |v| (v.to_f / max * 100).round }
+  end
+
+  private
+
+  def set_day_of_week
+    self.day_of_week = RUSSIAN_DAY_NAMES[date.wday]
+  end
+end
