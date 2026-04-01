@@ -23,12 +23,14 @@ class Day < ApplicationRecord
   end
 
   def normalized_scores
-    return {} if sphere_scores.blank?
+    scores = sphere_scores
+    scores = JSON.parse(scores) if scores.is_a?(String)
+    return {} if scores.blank?
 
-    max = sphere_scores.values.map(&:to_i).max
+    max = scores.values.map(&:to_i).max
     return {} if max.zero?
 
-    sphere_scores.transform_values { |v| (v.to_f / max * 100).round }
+    scores.transform_values { |v| (v.to_f / max * 100).round }
   end
 
   private

@@ -1,0 +1,26 @@
+<div class="space-y-8">
+  <h1 class="font-display text-2xl font-bold"><%= t("wheel.title") %></h1>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+    <%# Day wheel with switcher %>
+    <div>
+      <% if @current_day %>
+        <%= turbo_frame_tag "wheel_frame" do %>
+          <%= render "wheel/wheel_frame", day: @current_day, days: @days %>
+        <% end %>
+      <% else %>
+        <p class="text-stone-500"><%= t("dashboard.add_day") %></p>
+      <% end %>
+    </div>
+
+    <%# Period total wheel %>
+    <div>
+      <h2 class="font-display text-lg font-semibold mb-4"><%= t("wheel.total") %></h2>
+      <div data-controller="wheel"
+           data-wheel-scores-value="<%= @period_scores.to_json %>"
+           data-wheel-spheres-value="<%= Sphereable::SPHERES.to_json %>">
+        <svg data-wheel-target="svg" viewBox="0 0 400 400" class="w-full max-w-md mx-auto"></svg>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,34 @@
+<div class="space-y-4">
+  <div class="flex items-center justify-between">
+    <% prev_day = days.where("date < ?", day.date).order(date: :desc).first %>
+    <% next_day = days.where("date > ?", day.date).order(date: :asc).first %>
+
+    <% if prev_day %>
+      <%= link_to t("wheel.prev_day"), wheel_path(date: prev_day.date), data: { turbo_frame: "wheel_frame" }, class: "text-sm text-amber-600 hover:text-amber-700" %>
+    <% else %>
+      <span class="text-sm text-stone-300"><%= t("wheel.prev_day") %></span>
+    <% end %>
+
+    <div class="text-center">
+      <span class="font-display font-medium"><%= l(day.date, format: :long) %></span>
+      <span class="text-stone-500 text-sm block"><%= day.day_of_week %></span>
+    </div>
+
+    <% if next_day %>
+      <%= link_to t("wheel.next_day"), wheel_path(date: next_day.date), data: { turbo_frame: "wheel_frame" }, class: "text-sm text-amber-600 hover:text-amber-700" %>
+    <% else %>
+      <span class="text-sm text-stone-300"><%= t("wheel.next_day") %></span>
+    <% end %>
+  </div>
+
+  <div data-controller="wheel"
+       data-wheel-scores-value="<%= day.normalized_scores.to_json %>"
+       data-wheel-spheres-value="<%= Sphereable::SPHERES.to_json %>"
+       data-wheel-animate-value="true">
+    <svg data-wheel-target="svg" viewBox="0 0 400 400" class="w-full max-w-md mx-auto"></svg>
+  </div>
+
+  <% if day.dominant_emotion.present? %>
+    <p class="text-center text-sm text-stone-500"><%= day.dominant_emotion %></p>
+  <% end %>
+</div>
