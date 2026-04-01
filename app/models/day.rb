@@ -1,6 +1,8 @@
 class Day < ApplicationRecord
   include Sphereable
 
+  broadcasts_to ->(day) { [day.user, "days"] }, inserts_by: :prepend
+
   belongs_to :user
   has_many :entries, dependent: :destroy
   has_many :observations, dependent: :destroy
