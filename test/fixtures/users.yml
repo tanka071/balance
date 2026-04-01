@@ -1,0 +1,11 @@
+anna:
+  email: "anna@example.com"
+  password_digest: <%= BCrypt::Password.create("password123") %>
+  name: "Анна"
+  plan: 0
+
+premium_user:
+  email: "premium@example.com"
+  password_digest: <%= BCrypt::Password.create("password123") %>
+  name: "Премиум"
+  plan: 1
