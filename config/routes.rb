@@ -7,7 +7,11 @@ Rails.application.routes.draw do
 
   resources :days, only: [:index, :show, :new, :create]
   resource :wheel, only: [:show], controller: "wheel"
-  resources :observations, only: [:index]
+  resources :observations, only: [:index] do
+    collection do
+      post :generate_patterns
+    end
+  end
 
   root "dashboard#show"
 

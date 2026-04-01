@@ -101,6 +101,7 @@ ru:
     title: "Наблюдения"
     patterns: "Паттерны за период"
     generate_patterns: "Сгенерировать паттерны"
+    patterns_generating: "Генерирую паттерны..."
   sessions:
     new:
       title: "Вход"

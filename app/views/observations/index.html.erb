@@ -1,0 +1,21 @@
+<div class="space-y-8">
+  <div class="flex items-center justify-between">
+    <h1 class="font-display text-2xl font-bold"><%= t("observations.title") %></h1>
+    <% if current_user.premium? %>
+      <%= button_to t("observations.generate_patterns"), generate_patterns_observations_path, method: :post, class: "px-4 py-2 rounded-lg bg-amber-600 text-white text-sm font-medium hover:bg-amber-700 transition" %>
+    <% end %>
+  </div>
+
+  <% @observations.group_by { |o| o.day.date }.each do |date, observations| %>
+    <div class="space-y-3">
+      <h2 class="font-display text-lg font-semibold text-stone-700">
+        <%= l(date, format: :long) %>
+      </h2>
+      <div class="space-y-3">
+        <% observations.each do |observation| %>
+          <%= render "observations/observation", observation: observation %>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+</div>
