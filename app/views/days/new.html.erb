@@ -1,0 +1,9 @@
+<div class="max-w-2xl mx-auto space-y-8">
+  <h1 class="font-display text-2xl font-bold"><%= t("days.new.title") %></h1>
+
+  <% if current_user.premium? %>
+    <%= render "days/form_premium", day: @day %>
+  <% else %>
+    <%= render "days/form_free", day: @day %>
+  <% end %>
+</div>

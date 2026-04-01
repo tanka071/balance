@@ -1,0 +1,38 @@
+<div class="space-y-8">
+  <div class="flex items-center justify-between">
+    <h1 class="font-display text-2xl font-bold"><%= t("days.index.title") %></h1>
+    <%= link_to t("dashboard.add_day"), new_day_path, class: "px-4 py-2 rounded-lg bg-amber-600 text-white text-sm font-medium hover:bg-amber-700 transition" %>
+  </div>
+
+  <div class="space-y-3">
+    <% @days.each do |day| %>
+      <%= link_to day_path(day), class: "block bg-white rounded-xl p-5 shadow-sm border border-stone-100 hover:shadow-md transition" do %>
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="font-display font-medium"><%= l(day.date, format: :long) %></span>
+            <span class="text-stone-500 text-sm ml-2"><%= day.day_of_week %></span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-sm text-stone-500"><%= day.entries.size %> дел</span>
+            <% if day.dominant_emotion.present? %>
+              <span class="text-sm text-stone-400">· <%= day.dominant_emotion %></span>
+            <% end %>
+          </div>
+        </div>
+
+        <% scores = day.sphere_scores.is_a?(String) ? (JSON.parse(day.sphere_scores) rescue {}) : (day.sphere_scores || {}) %>
+        <% if scores.present? %>
+          <div class="flex gap-1 mt-3">
+            <% scores.each do |sphere, count| %>
+              <% sphere_data = Sphereable::SPHERES[sphere.to_sym] %>
+              <% next unless sphere_data %>
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs" style="background-color: <%= sphere_data[:color] %>; color: <%= sphere_data[:accent_color] %>;">
+                <%= sphere_data[:name] %> · <%= count %>
+              </span>
+            <% end %>
+          </div>
+        <% end %>
+      <% end %>
+    <% end %>
+  </div>
+</div>

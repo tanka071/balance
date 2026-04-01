@@ -1,0 +1,23 @@
+<%= form_with model: day, class: "space-y-6" do |f| %>
+  <% if day.errors.any? %>
+    <div class="bg-red-50 border border-red-200 rounded-lg p-4">
+      <ul class="list-disc list-inside text-sm text-red-700">
+        <% day.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= f.label :date, class: "block text-sm font-medium mb-2" %>
+    <%= f.date_field :date, required: true, class: "w-full rounded-lg border border-stone-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-amber-500" %>
+  </div>
+
+  <div>
+    <%= f.label :raw_input, t("days.form.placeholder"), class: "block text-sm font-medium mb-2" %>
+    <%= f.text_area :raw_input, required: true, rows: 8, placeholder: t("days.form.placeholder"), class: "w-full rounded-lg border border-stone-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-amber-500 resize-y" %>
+  </div>
+
+  <%= f.submit t("days.form.submit"), class: "w-full py-3 px-6 rounded-lg bg-amber-600 text-white font-medium hover:bg-amber-700 transition cursor-pointer" %>
+<% end %>

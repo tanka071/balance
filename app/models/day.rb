@@ -5,6 +5,8 @@ class Day < ApplicationRecord
   has_many :entries, dependent: :destroy
   has_many :observations, dependent: :destroy
 
+  accepts_nested_attributes_for :entries, reject_if: :all_blank, allow_destroy: true
+
   enum :processing_status, { pending: 0, processing: 1, completed: 2, failed: 3 }
 
   validates :date, presence: true, uniqueness: { scope: :user_id }
