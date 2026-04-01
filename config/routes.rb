@@ -5,6 +5,10 @@ Rails.application.routes.draw do
   post "sign_in", to: "sessions#create"
   delete "sign_out", to: "sessions#destroy"
 
+  resources :days, only: [:index, :show, :new, :create]
+  resource :wheel, only: [:show], controller: "wheel"
+  resources :observations, only: [:index]
+
   root "dashboard#show"
 
   get "up" => "rails/health#show", as: :rails_health_check

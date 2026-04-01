@@ -1,0 +1,7 @@
+<% flash.each do |type, message| %>
+  <div class="max-w-5xl mx-auto px-6 mt-4">
+    <div class="rounded-lg px-4 py-3 text-sm <%= type == 'alert' ? 'bg-red-50 text-red-700 border border-red-200' : 'bg-emerald-50 text-emerald-700 border border-emerald-200' %>">
+      <%= message %>
+    </div>
+  </div>
+<% end %>

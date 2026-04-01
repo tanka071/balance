@@ -1,1 +1,24 @@
 @import "tailwindcss";
+
+@theme {
+  --font-body: "Golos Text", system-ui, sans-serif;
+  --font-display: "Unbounded", system-ui, sans-serif;
+
+  --color-sphere-health: #E8F5E9;
+  --color-sphere-work: #D6E9FB;
+  --color-sphere-finance: #FEF3D7;
+  --color-sphere-family: #D4F0E6;
+  --color-sphere-relationships: #FCE8E2;
+  --color-sphere-growth: #EDE8FB;
+  --color-sphere-household: #F5F0E6;
+  --color-sphere-leisure: #FCE4F0;
+
+  --color-accent-health: #43A047;
+  --color-accent-work: #378ADD;
+  --color-accent-finance: #BA7517;
+  --color-accent-family: #1D9E75;
+  --color-accent-relationships: #D85A30;
+  --color-accent-growth: #7F77DD;
+  --color-accent-household: #8D7B5E;
+  --color-accent-leisure: #C2185B;
+}
